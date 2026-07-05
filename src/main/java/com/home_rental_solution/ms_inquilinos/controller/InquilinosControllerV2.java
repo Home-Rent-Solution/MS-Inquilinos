@@ -14,6 +14,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.http.HttpStatus;
@@ -32,7 +33,10 @@ import java.util.stream.Collectors;
 )
 public class InquilinosControllerV2 {
 
+    @Autowired
     private final InquilinoService inquilinoService;
+
+    @Autowired
     private final InquilinosModelAssembler assembler;
 
     //***CRUD***
