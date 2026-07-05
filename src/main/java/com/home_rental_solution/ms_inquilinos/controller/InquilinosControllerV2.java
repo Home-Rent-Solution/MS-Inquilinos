@@ -13,7 +13,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
@@ -26,18 +25,20 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/v2/inquilinos")
-@RequiredArgsConstructor
 @Tag(
         name = "Inquilinos V2 (HATEOAS)",
         description = "Controlador evolutivo para la gestión de inquilinos incorporando el motor hipermedia HATEOAS"
 )
 public class InquilinosControllerV2 {
-
-    @Autowired
     private final InquilinoService inquilinoService;
+    private final InquilinosModelAssembler assembler;
+
 
     @Autowired
-    private final InquilinosModelAssembler assembler;
+    public InquilinosControllerV2(InquilinoService inquilinoService, InquilinosModelAssembler assembler) {
+        this.inquilinoService = inquilinoService;
+        this.assembler = assembler;
+    }
 
     //***CRUD***
 

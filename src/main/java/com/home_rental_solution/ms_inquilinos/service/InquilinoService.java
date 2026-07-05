@@ -4,7 +4,6 @@ import com.home_rental_solution.ms_inquilinos.dto.InquilinosRequestDTO;
 import com.home_rental_solution.ms_inquilinos.dto.InquilinosResponseDTO;
 import com.home_rental_solution.ms_inquilinos.model.Inquilino;
 import com.home_rental_solution.ms_inquilinos.repository.InquilinoRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,11 +13,14 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
-@RequiredArgsConstructor
 public class InquilinoService {
+    private final InquilinoRepository inquilinoRepository;
+
 
     @Autowired
-    private final InquilinoRepository inquilinoRepository;
+    public InquilinoService(InquilinoRepository inquilinoRepository) {
+        this.inquilinoRepository = inquilinoRepository;
+    }
 
     //Mapeo Entidad -> ResponseDTO
     private InquilinosResponseDTO mapToDTO(Inquilino inquilino){

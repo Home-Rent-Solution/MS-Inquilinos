@@ -2,20 +2,25 @@ package com.home_rental_solution.ms_inquilinos.config;
 
 import com.home_rental_solution.ms_inquilinos.model.Inquilino;
 import com.home_rental_solution.ms_inquilinos.repository.InquilinoRepository;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.springframework.beans.factory.annotation.Autowired;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class DataInitializer implements CommandLineRunner{
 
     private final InquilinoRepository inquilinoRepository;
+
+
+    @Autowired
+    public DataInitializer(InquilinoRepository inquilinoRepository) {
+        this.inquilinoRepository = inquilinoRepository;
+    }
 
     @Override
     public void run(String...args){

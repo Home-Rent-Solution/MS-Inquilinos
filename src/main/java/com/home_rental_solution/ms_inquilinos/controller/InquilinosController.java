@@ -12,7 +12,6 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,16 +21,19 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/inquilinos")
-@RequiredArgsConstructor
 @Tag(
         name = "Inquilinos",
         description = "Controlador principal para la gestión de usuarios inquilinos, historiales de reserva y" +
                 " validaciones de estado"
 )
 public class InquilinosController {
+    private final InquilinoService inquilinoService;
+
 
     @Autowired
-    private final InquilinoService inquilinoService;
+    public InquilinosController(InquilinoService inquilinoService) {
+        this.inquilinoService = inquilinoService;
+    }
 
     //***CRUD***
     //GET /inquilinos

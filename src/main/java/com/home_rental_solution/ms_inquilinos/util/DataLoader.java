@@ -2,7 +2,6 @@ package com.home_rental_solution.ms_inquilinos.util;
 
 import com.home_rental_solution.ms_inquilinos.model.Inquilino;
 import com.home_rental_solution.ms_inquilinos.repository.InquilinoRepository;
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import net.datafaker.Faker;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,11 +14,16 @@ import java.util.Random;
 
 @Profile({"dev", "test"})
 @Component
-@RequiredArgsConstructor
 @Slf4j
 public class DataLoader implements CommandLineRunner {
 
     private final InquilinoRepository inquilinoRepository;
+
+
+    @Autowired
+    public DataLoader(InquilinoRepository inquilinoRepository) {
+        this.inquilinoRepository = inquilinoRepository;
+    }
 
     @Override
     public void run(String... args) throws Exception{
