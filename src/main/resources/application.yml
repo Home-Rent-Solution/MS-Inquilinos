@@ -29,7 +29,7 @@ spring:
 
   # Base de datos MySQL de desarrollo
   datasource:
-    url: jdbc:mysql://localhost:3306/db_inquilinos_dev
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/db_inquilinos?createDatabaseIfNotExist=true}
     username: root
     password: ""
     driver-class-name: com.mysql.cj.jdbc.Driver
