@@ -296,4 +296,33 @@ public class InquilinosServiceTest {
 
         assertEquals("El inquilino con ID: 99 no existe", exception.getMessage());
     }
+
+    @Test
+    public void testMostrarPorEmail_Success() {
+        Inquilino inquilino = new Inquilino(
+                1L,
+                "Pedro Gonzalez",
+                "inquilino@duoc.cl",
+                new ArrayList<>(),
+                false
+        );
+        when(inquilinoRepository.findByEmailIgnoreCase("inquilino@duoc.cl")).thenReturn(Optional.of(inquilino));
+        InquilinosResponseDTO resultado = inquilinoService.mostrarPorEmail("inquilino@duoc.cl");
+        assertEquals(
+                1L,
+                resultado.getIdInquilino()
+        );
+    }
+
+    @Test
+    public void testMostrarPorEmail_NotFound() {
+        when(inquilinoRepository.findByEmailIgnoreCase("nadie@duoc.cl")).thenReturn(Optional.empty());
+        RuntimeException exception = assertThrows(RuntimeException.class, () -> {
+            inquilinoService.mostrarPorEmail("nadie@duoc.cl");
+        });
+        assertEquals(
+                "El inquilino con email: nadie@duoc.cl no existe",
+                exception.getMessage()
+        );
+    }
 }

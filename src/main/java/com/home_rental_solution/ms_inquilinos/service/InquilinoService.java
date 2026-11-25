@@ -63,6 +63,14 @@ public class InquilinoService {
     }
 
     //POST /inquilinos
+    // Busca el perfil por correo: el correo es lo que une al inquilino con su cuenta de MS-Usuarios
+    public InquilinosResponseDTO mostrarPorEmail(String email){
+        Inquilino inquilino = inquilinoRepository
+                .findByEmailIgnoreCase(email)
+                .orElseThrow(() -> new RuntimeException("El inquilino con email: " + email + " no existe"));
+        return mapToDTO(inquilino);
+    }
+
     public InquilinosResponseDTO save(InquilinosRequestDTO dto){
         if (inquilinoRepository.existsByEmailIgnoreCase(dto.getEmail())){
             throw new RuntimeException("El email ya esta registrado");

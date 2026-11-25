@@ -88,6 +88,38 @@ public class InquilinosController {
     }
 
     //POST /inquilinos
+    //GET /inquilinos/email/{email}
+    @GetMapping("email/{email}")
+    @Operation(
+            summary = "Obtener un inquilino por correo",
+            description = "Busca el perfil del inquilino con el mismo correo de su cuenta en MS-Usuarios."
+    )
+    @ApiResponses(
+            value = {
+                    @ApiResponse(responseCode = "200",
+                            description = "Inquilino localizado correctamente",
+                            content = @Content(
+                                    mediaType = "application/json",
+                                    schema = @Schema(implementation = InquilinosResponseDTO.class)
+                            )
+                    ),
+                    @ApiResponse(
+                            responseCode = "400",
+                            description = "No existe un inquilino con ese correo",
+                            content = @Content
+                    )
+            }
+    )
+    public ResponseEntity<InquilinosResponseDTO> getPorEmail(
+            @Parameter(
+                    description = "Correo del inquilino",
+                    example = "inquilino@duoc.cl",
+                    required = true
+            )
+            @PathVariable String email) {
+        return ResponseEntity.ok(inquilinoService.mostrarPorEmail(email));
+    }
+
     @PostMapping
     @Operation(
             summary = "Registrar un nuevo inquilino",

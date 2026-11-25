@@ -31,8 +31,8 @@ public class DataInitializer implements CommandLineRunner{
         log.info(">>> Datainitializer: BD vacia detectado, insertando inquilinos de prueba");
         inquilinoRepository.save(new Inquilino(
                 null,
-                "Pedro Gonzalex",
-                "pedro.gonzalez@email.com",
+                "Pedro Gonzalez",
+                "inquilino@duoc.cl",
                 new ArrayList<>(Arrays.asList(
                         "Reserva en Santiago Centro",
                         "Reserva en Providencia"
