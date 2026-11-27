@@ -42,7 +42,7 @@ public class DataInitializer implements CommandLineRunner{
         inquilinoRepository.save(new Inquilino(
                 null,
                 "Camila Rojas",
-                "camila.rojas@email.com",
+                "camila.rojas@gmail.com",
                 new ArrayList<>(Arrays.asList(
                         "Reserva en Maipu"
                 )),
@@ -52,7 +52,7 @@ public class DataInitializer implements CommandLineRunner{
         inquilinoRepository.save(new Inquilino(
                 null,
                 "Matias Silva",
-                "matias.silva@email.com",
+                "matias.silva@gmail.com",
                 new ArrayList<>(),
                 true
         ));
